@@ -1,4 +1,4 @@
-#Projet Développement Web - EPHEC Entreprendre
+# Projet Développement Web - EPHEC Entreprendre
 
 ## Problématique 
 Ephec Entreprendre a pour objectif d’introduire des étudiants à des technologies ou des sujets d’apprentissage non vu au cours de leur cursus. Des sujets tels que le marketing digital, le calcul de TVA, le développement Web, … seraient proposés à travers des ateliers pour des étudiants (et/ou des anciens étudiants) désireux de se renseigner sur les sujets. Et ces ateliers seraient animés par d’autres étudiants (ou des professeurs) et seraient rémunérés en tant que jobiste. 
