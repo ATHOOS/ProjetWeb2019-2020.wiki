@@ -56,7 +56,7 @@ Afin de nous faciliter la tâche et de rajouter une couche d’abstraction, nous
 Pour le moment, notre base de données se divise en 3 parties. Le MVP qui a été défini avec le client, et deux autres fonctionnalités qui avaient été discutées. 
 
 Atelier - MVP 
-![Atelier - MVP](https://imgur.com/3pUnBQm)
+
 Forum 
 ![Forum](https://imgur.com/7Tt0UFY)
 Sondage
