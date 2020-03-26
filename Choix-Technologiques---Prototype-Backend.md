@@ -48,21 +48,30 @@ Il faut faire attention aux fonctionnalités et aux modules inutilisés afin de 
 * Pour sa librairie Jquery permettant de faire un affichage dynamique (validation des formulaires, logo de chargement, affichage d’une donnée de manière dynamique) 
 * Pour sa librairie Ajax permettant d’envoyer des données facilement vers le PHP
 * Pour effectuer un pré-traitement de l’information ( vérification que la donnée entrée dans un champs mail est bien un mail, que les champs required sont bien remplis etc..)
-* Prototype BackEnd
 
+## Prototype BackEnd
+
+![Prototype Backend](https://github.com/ATHOOS/ProjetWeb2019-2020/blob/master/BDD/Sch%C3%A9ma/Prototype%20Back-end.png)
 
 Afin de nous faciliter la tâche et de rajouter une couche d’abstraction, nous allons implémenter une API qui reprendra toutes les requêtes nécessaires à l’utilisation de notre site Internet.
 
 Pour le moment, notre base de données se divise en 3 parties. Le MVP qui a été défini avec le client, et deux autres fonctionnalités qui avaient été discutées. 
 
-Atelier - MVP 
+### Atelier - MVP
+ 
+![Atelier - MVP](https://github.com/ATHOOS/ProjetWeb2019-2020/blob/master/BDD/Sch%C3%A9ma/Sch%C3%A9ma%20relationnel%20-%20Projet%20Web-Ateliers%20-%20MVP.png)
 
-Forum 
-![Forum](https://imgur.com/7Tt0UFY)
-Sondage
-![Sondage](https://imgur.com/ekU2iYB)
-Complet
-![Complet](https://imgur.com/9MGH8rx)
+### Forum 
+
+![Forum](https://github.com/ATHOOS/ProjetWeb2019-2020/blob/master/BDD/Sch%C3%A9ma/Sch%C3%A9ma%20relationnel%20-%20Projet%20Web-Forum.png)
+
+### Sondage
+
+![Sondage](https://github.com/ATHOOS/ProjetWeb2019-2020/blob/master/BDD/Sch%C3%A9ma/Sch%C3%A9ma%20relationnel%20-%20Projet%20Web-Sondage.png)
+
+### Complet
+
+![Complet](https://github.com/ATHOOS/ProjetWeb2019-2020/blob/master/BDD/Sch%C3%A9ma/Sch%C3%A9ma%20relationnel%20-%20Projet%20Web-Complet.png)
 
  Plusieurs procédures ont déjà été créées pour l’inscription, la connexion, le changement de mot de passe, ainsi que la création d’atelier.
 
