@@ -1,7 +1,7 @@
 Pour la réalisation de notre projet, nous n'avons pas eu recours à d'API externe. Cependant nous avons réalisé notre propre API de procédure SQL pour les appels à la base de données. 
 
 ## affichageAteliersAnimateur
-`BEGIN
+`BEGIN`
 
 SELECT a.nom, a.description, a.sujet, a.date, a.nbrPlaces, a.idAtelier, u.prenom, a.validation, a.annulation, a.duree, u.nom nomAnimateur
 FROM atelier a
