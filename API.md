@@ -281,3 +281,43 @@ WHERE matricule = noma;`
 `END`
 
 C'est la procédure qui permet de modifier le status d'un utilisateur. Elle est utilisée dans la page admin pour mettre un utilisateur en tant qu'administrateur ou juste un simple utilisateur.
+
+## checkUserIdee
+`BEGIN` 
+
+`SELECT idVote from vote 
+WHERE idIdee = idIde AND idUserVote	= idUser;`
+
+`END`
+
+Cette procédure permet de vérifier qu'un utilisateur n'a pas donné son vote sur une idée.
+
+## modifEtatVote
+`BEGIN`
+
+`UPDATE vote SET valeurVote = etat
+WHERE idVote = idV;`
+
+`END`
+
+Procédure qui change le vote de d'un utilisateur sur une idée.
+
+# 3 paramètres nécessaires
+
+## voteIdee
+`BEGIN` 
+
+`INSERT INTO vote (idUserVote, valeurVote, idIdee) VALUES ( idUser, etat, idIdee);`
+
+`END`
+
+Procédure qui rajoute une entrée dans la table des votes. Elle ajoute le vote d'un utilisateur pour une idée.
+
+# 4 paramètres nécessaires
+
+## ajoutIdee 
+`BEGIN`
+
+`INSERT INTO idee (nomIdee, sujetIdee, userIdee, adminIdee) VALUES (nom, sujet, id, admin );`
+
+`END`
