@@ -261,3 +261,23 @@ Cette procédure permet à un animateur de retirer sa candidature à un atelier 
 `END`
 
 Cette procédure permet à  un animateur de proposer sa candidature à un atelier qui n'est pas encore validé par un administrateur.
+
+## checkSiDejaCandidat
+`BEGIN`
+
+`SELECT * FROM candidat_atelier
+WHERE idCandidat = noma and idAtelier = id;`
+
+`END`
+
+C'est la procédure qui qui vérifie qu'un utilisateur n'est pas déjà candidat afin de déterminer si oui ou non il peut déposer sa candidature.
+
+## modifRole
+`BEGIN`
+
+`UPDATE user SET administration = admin 
+WHERE matricule = noma;`
+
+`END`
+
+C'est la procédure qui permet de modifier le status d'un utilisateur. Elle est utilisée dans la page admin pour mettre un utilisateur en tant qu'administrateur ou juste un simple utilisateur.
