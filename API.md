@@ -1,20 +1,18 @@
 Pour la réalisation de notre projet, nous n'avons pas eu recours à d'API externe. Cependant nous avons réalisé notre propre API de procédure SQL pour les appels à la base de données. 
 
 ## affichageAteliersAnimateur
-`BEGIN`
-
-`SELECT a.nom, a.description, a.sujet, a.date, a.nbrPlaces, a.idAtelier, u.prenom, a.validation, a.annulation, a.duree, u.nom nomAnimateur
+`BEGIN
+SELECT a.nom, a.description, a.sujet, a.date, a.nbrPlaces, a.idAtelier, u.prenom, a.validation, a.annulation, a.duree, u.nom nomAnimateur
 FROM atelier a
 INNER JOIN user u 
 ON a.animateur = u.matricule
-ORDER BY a.date;`
-
+ORDER BY a.date;
 END`
 
 Cette procédure nous permet de récupérer la liste des atelier et l'animateur qui gère chaque atelier. Cette procédure est utilisée pour afficher la liste de des ateliers sur la page "Liste des workshops".
 
 ## recupUsers
-`BEGIN
+`BEGIN`
 
 SELECT matricule, prenom, nom, mail, administration FROM user;
 
