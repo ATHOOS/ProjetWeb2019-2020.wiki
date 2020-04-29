@@ -3,11 +3,11 @@ Pour la réalisation de notre projet, nous n'avons pas eu recours à d'API exter
 ## affichageAteliersAnimateur
 `BEGIN`
 
-SELECT a.nom, a.description, a.sujet, a.date, a.nbrPlaces, a.idAtelier, u.prenom, a.validation, a.annulation, a.duree, u.nom nomAnimateur
+`SELECT a.nom, a.description, a.sujet, a.date, a.nbrPlaces, a.idAtelier, u.prenom, a.validation, a.annulation, a.duree, u.nom nomAnimateur
 FROM atelier a
 INNER JOIN user u 
 ON a.animateur = u.matricule
-ORDER BY a.date;
+ORDER BY a.date;`
 
 END`
 
