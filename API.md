@@ -16,58 +16,58 @@ Cette procédure nous permet de récupérer la liste des atelier et l'animateur 
 ## recupUsers
 `BEGIN`
 
-SELECT matricule, prenom, nom, mail, administration FROM user;
+`SELECT matricule, prenom, nom, mail, administration FROM user;`
 
-END`
+`END`
 
 Cette procédure est utilisée dans la page administration et elle permet de récupérer la liste de tous les utilisateurs et de les afficher.
 
 ## recupAllIdee
-`BEGIN
+`BEGIN`
 
-SELECT * FROM idee;
+`SELECT * FROM idee;`
 
-END`
+`END`
 
 Cette procédure est utilisée dans la page Boite à idée et Administration. Elle permet de récupérer toutes les idées qui sont présentes dans la base de données.
 
 ## recupAtelierInscrit 
-`BEGIN
+`BEGIN`
 
-SELECT a.nom, a.description, a.date,a.sujet,a.nbrPlaces,a.idAtelier,a.validation, a.annulation,a.duree, u.prenom, u.nom nomAnimateur FROM participant_atelier p join atelier a ON p.idAtelier = a.idAtelier join user u ON a.animateur = u.matricule
-WHERE p.idparticipant = noma; 
+`SELECT a.nom, a.description, a.date,a.sujet,a.nbrPlaces,a.idAtelier,a.validation, a.annulation,a.duree, u.prenom, u.nom nomAnimateur FROM participant_atelier p join atelier a ON p.idAtelier = a.idAtelier join user u ON a.animateur = u.matricule
+WHERE p.idparticipant = noma;` 
 
-END`
+`END`
 
 Cette procédure récupère tous les ateliers auquel un certain utilisateur est inscrit. Nous l'utilisons pour afficher les ateliers auxquels l'utilisateur connecté est inscrit.
 
 ## checkSiAnnule
-`BEGIN
+`BEGIN`
 
-SELECT * FROM atelier
-WHERE annulation = 0 AND idAtelier = id;
+`SELECT * FROM atelier
+WHERE annulation = 0 AND idAtelier = id;`
 
-END`
+`END`
 
 Ici on vérifie qu'un atelier n'est pas déjà annulé. Cette procédure nous est utile pour afficher a l'animateur un bouton d'annulation ou non.
 
 ## suppressionCompte
-`BEGIN
+`BEGIN`
 
-DELETE FROM user 
-WHERE matricule = noma;
+`DELETE FROM user 
+WHERE matricule = noma;`
 
-END`
+`END`
 
 Procédure qui permet la suppression d'un compte. Elle est pour le moment utilisé uniquement au niveau de l'administration.
 
 ## validerAtelierAdmin
-`BEGIN
+`BEGIN`
 
-UPDATE atelier
+`UPDATE atelier
 SET atelier.validation = 1
-WHERE idAtelier = id;
+WHERE idAtelier = id;`
 
-END`
+`END`
 
 Ici, cette procédure permet aux administrateurs de "valider" un atelier qui est en attente de validation.
