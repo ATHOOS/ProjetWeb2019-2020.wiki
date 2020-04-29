@@ -1,5 +1,7 @@
 Pour la réalisation de notre projet, nous n'avons pas eu recours à d'API externe. Cependant nous avons réalisé notre propre API de procédure SQL pour les appels à la base de données. 
 
+# Pas de paramètre nécessaire
+
 ## affichageAteliersAnimateur
 `BEGIN`
 
@@ -30,6 +32,8 @@ Cette procédure est utilisée dans la page administration et elle permet de ré
 `END`
 
 Cette procédure est utilisée dans la page Boite à idée et Administration. Elle permet de récupérer toutes les idées qui sont présentes dans la base de données.
+
+# 1 paramètre nécessaire
 
 ## recupAtelierInscrit 
 `BEGIN`
@@ -71,3 +75,189 @@ WHERE idAtelier = id;`
 `END`
 
 Ici, cette procédure permet aux administrateurs de "valider" un atelier qui est en attente de validation.
+
+## devaliderAtelierAdmin
+`BEGIN`
+
+`UPDATE atelier
+SET atelier.validation = 0
+WHERE idAtelier = id;`
+
+`END`
+
+Ici on fait l'inverse de la procédure précédente, on "dévalide" un atelier.
+
+## annulationAtelierAdmin
+`BEGIN`
+
+`DELETE FROM atelier
+WHERE idAtelier = id;`
+
+`END`
+
+Ici les administrateurs peuvent supprimer grâce à cette procédure les ateliers qui sont annulés.
+
+## mesWorkshops
+`BEGIN`
+
+`SELECT a.idAtelier,a.nom,a.description,a.date,a.nbrPlaces,a.animateur,a.sujet,a.validation,a.annulation,a.duree FROM atelier as a
+WHERE a.animateur = noma;`
+
+`END`
+
+Cette procédure renvoie la liste des ateliers dans lequel l'utilisateur connecté est un animateur.
+
+## recupUnAtelier 
+`BEGIN`
+
+`SELECT * FROM atelier
+WHERE idAtelier = id;`
+
+`END`
+
+Cette procédure sert uniquement à construire l'html pour l'affichage des détails d'un atelier.
+
+## recupPlacesDispo
+`BEGIN`
+
+`SELECT COUNT(DISTINCT participant_atelier.idparticipant) FROM participant_atelier
+WHERE participant_atelier.idAtelier = id
+GROUP BY participant_atelier.idAtelier;`
+
+`END`
+
+Ici, cette procédure nous permet de compter le nombre de place qu'il reste pour un atelier. Elle est utilisée pour l'affichage des détails d'un atelier.
+
+## recupVotePour 
+`BEGIN`
+
+`SELECT COUNT(DISTINCT vote.idVote) FROM vote
+WHERE vote.idIdee = idIde AND valeurVote = 0
+GROUP BY vote.idVote;`
+
+END`
+
+Ici on récupère les vote positifs d'une idée donnée. Cette procédure est utilisée pour l'onglet Boite à idée et dans l'onglet de l'administration "Boite à idée".
+
+## recupVoteContre
+`BEGIN`
+
+`SELECT COUNT(DISTINCT vote.idVote) FROM vote
+WHERE vote.idIdee = idIde AND valeurVote = 1
+GROUP BY vote.idVote;`
+
+`END`
+
+Ici le fonctionnement est le même que la procédure précédente, mais on récupère les votes négatifs.
+
+## checkCatégorie
+`BEGIN`
+
+`SELECT sujet FROM atelier 
+WHERE id = idAtelier;`
+
+`END`
+
+Cette procédure permet de récupérer la "catégorie" de sujet d'un atelier (Comptabilité, Marketing, IT, etc). Elle est utilisée dans l'affichage des détails d'un atelier.
+
+# 2 paramètres nécessaires
+
+## checkInscription 
+`BEGIN`
+
+`SELECT matricule FROM user 
+WHERE mail = email OR matricule = noma;`
+
+`END`
+
+Procédure qui permet de vérifier si le matricule ou l'adresse mail ne sont pas déjà présent dans la base de données.
+
+## checkConnexion
+`BEGIN`
+
+`SELECT matricule, mail, nom, prenom,administration FROM user 
+WHERE password = mdp AND (matricule = identifiant OR mail = identifiant);`
+
+`END`
+
+On vérifie ici que les identifiants transmis par l'utilisateur qui se connecte sont bien présents dans la base de données.
+
+##  inscriptionAtelier 
+`BEGIN`
+
+`INSERT INTO participant_atelier (idparticipant, idAtelier) VALUES (noma, identifiant);`
+
+`END`
+
+Cette procédure permet l'inscription d'un utilisateur à un atelier. 
+
+## checkSiDejaDansAtelier 
+`BEGIN`
+
+`SELECT * FROM participant_atelier
+WHERE idparticipant = noma and idAtelier = id;`
+
+`END`
+
+Cette procédure fait lien avec la précédente. Cette procédure vérifie que l'utilisateur connecté n'est pas déjà inscrit à un atelier.
+
+## checkSiAnimateur
+`BEGIN`
+
+`SELECT * FROM atelier
+WHERE animateur = noma AND idAtelier = id;`
+
+`END`
+
+Cette procédure vérifie que l'utilisateur connecté est ou n'est pas l'animateur d'un atelier. Cette procédure est utilisée pour l'affichage des fonctionnalités correctes dans les détails d'un atelier. (Afficher le bouton d'annulation si on est l'animateur de l'atelier uniquement par exemple).
+
+## desinscriptionAtelier
+`BEGIN`
+
+`DELETE FROM participant_atelier
+WHERE noma = idparticipant AND id = idAtelier;`
+
+`END`
+
+Cette procédure va retirer l'inscription d'un utilisateur à un atelier.
+
+## annulationAtelier
+`BEGIN`
+
+`UPDATE atelier
+SET annulation = 1
+WHERE idAtelier = id AND annulation = 0 AND animateur = noma;`
+
+`END`
+
+Cette procédure permet le passage à "annulé" d'un atelier par l'animateur.
+
+## desannulationAtelier
+`BEGIN`
+
+`UPDATE atelier
+SET annulation = 0
+WHERE idAtelier = id AND annulation = 1 AND animateur = noma;`
+
+`END`
+
+Cette procédure fait l'inverse de la précédente et permet la "reprogrammation" d'un atelier qui avait été annulé.
+
+## retirerCandidature
+`BEGIN`
+
+`DELETE FROM candidat_atelier
+WHERE noma = idCandidat AND id = idAtelier;`
+
+`END`
+
+Cette procédure permet à un animateur de retirer sa candidature à un atelier qui n'est pas encore validé par un administrateur.
+
+## candidatureAtelier
+`BEGIN`
+
+`INSERT INTO candidat_atelier (idCandidat, idAtelier) VALUES (noma, id);`
+
+`END`
+
+Cette procédure permet à  un animateur de proposer sa candidature à un atelier qui n'est pas encore validé par un administrateur.
