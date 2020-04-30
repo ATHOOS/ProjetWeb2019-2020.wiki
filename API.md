@@ -36,6 +36,10 @@ Cette procédure est utilisée dans la page Boite à idée et Administration. El
 # 1 paramètre nécessaire
 
 ## recupAtelierInscrit 
+
+### Paramètre : 
+* `noma` = idParticipant
+
 `BEGIN`
 
 `SELECT a.nom, a.description, a.date,a.sujet,a.nbrPlaces,a.idAtelier,a.validation, a.annulation,a.duree, u.prenom, u.nom nomAnimateur FROM participant_atelier p join atelier a ON p.idAtelier = a.idAtelier join user u ON a.animateur = u.matricule
