@@ -321,3 +321,38 @@ Procédure qui rajoute une entrée dans la table des votes. Elle ajoute le vote 
 `INSERT INTO idee (nomIdee, sujetIdee, userIdee, adminIdee) VALUES (nom, sujet, id, admin );`
 
 `END`
+
+Cette procédure permet l'ajout d'une entrée dans la table des idées. 
+
+# 5 paramètres nécessaires
+
+## creationCompte
+`BEGIN`
+
+`INSERT INTO user(matricule, nom, prenom, mail, password) VALUES(noma, Nom, Prenom, email, mdp);`
+
+`END`
+
+C'est la procédure qui permet l'insertion d'un nouveau compte dans la base de données. Elle fait suite à la vérification de compte "checkInscription".
+
+# 7 paramètres nécessaires
+
+## ajoutAtelier
+`BEGIN`
+
+`INSERT INTO atelier (nom, description, date, nbrPlaces, animateur, sujet,duree) VALUES (Nom, Description, Date, Places, Animateur, Sujet,Duree);`
+
+`END`
+
+Cette procédure va ajouter une nouvelle entrée dans la table des ateliers.
+
+## modifAtelier
+`BEGIN`
+
+`UPDATE atelier 
+SET atelier.nom = nom, atelier.description = descr,  atelier.date = datee, atelier.nbrPlaces = nb, atelier.sujet =sujet, atelier.duree = duree 
+WHERE atelier.idAtelier = id;`
+
+`END`
+
+Cette procédure nous permet de modifier une entrée déjà présente dans la table des ateliers. 
