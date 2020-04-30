@@ -50,6 +50,10 @@ WHERE p.idparticipant = noma;`
 Cette procédure récupère tous les ateliers auquel un certain utilisateur est inscrit. Nous l'utilisons pour afficher les ateliers auxquels l'utilisateur connecté est inscrit.
 
 ## checkSiAnnule
+
+### Paramètre
+* `id` = idAtelier
+
 `BEGIN`
 
 `SELECT * FROM atelier
@@ -60,6 +64,10 @@ WHERE annulation = 0 AND idAtelier = id;`
 Ici on vérifie qu'un atelier n'est pas déjà annulé. Cette procédure nous est utile pour afficher a l'animateur un bouton d'annulation ou non.
 
 ## suppressionCompte
+
+### Paramètre
+* `noma` = matricule
+
 `BEGIN`
 
 `DELETE FROM user 
@@ -70,6 +78,10 @@ WHERE matricule = noma;`
 Procédure qui permet la suppression d'un compte. Elle est pour le moment utilisé uniquement au niveau de l'administration.
 
 ## validerAtelierAdmin
+
+### Paramètre
+* `id` = idAtelier
+
 `BEGIN`
 
 `UPDATE atelier
@@ -81,6 +93,10 @@ WHERE idAtelier = id;`
 Ici, cette procédure permet aux administrateurs de "valider" un atelier qui est en attente de validation.
 
 ## devaliderAtelierAdmin
+
+### Paramètre
+* `id` = idAtelier
+
 `BEGIN`
 
 `UPDATE atelier
@@ -92,6 +108,10 @@ WHERE idAtelier = id;`
 Ici on fait l'inverse de la procédure précédente, on "dévalide" un atelier.
 
 ## annulationAtelierAdmin
+
+### Paramètre
+* `id` = idAtelier
+
 `BEGIN`
 
 `DELETE FROM atelier
@@ -102,6 +122,10 @@ WHERE idAtelier = id;`
 Ici les administrateurs peuvent supprimer grâce à cette procédure les ateliers qui sont annulés.
 
 ## mesWorkshops
+
+### Paramètre
+* `noma` = animateur
+
 `BEGIN`
 
 `SELECT a.idAtelier,a.nom,a.description,a.date,a.nbrPlaces,a.animateur,a.sujet,a.validation,a.annulation,a.duree FROM atelier as a
@@ -112,6 +136,10 @@ WHERE a.animateur = noma;`
 Cette procédure renvoie la liste des ateliers dans lequel l'utilisateur connecté est un animateur.
 
 ## recupUnAtelier 
+
+### Paramètre
+* `id` = idAtelier
+
 `BEGIN`
 
 `SELECT * FROM atelier
@@ -122,6 +150,10 @@ WHERE idAtelier = id;`
 Cette procédure sert uniquement à construire l'html pour l'affichage des détails d'un atelier.
 
 ## recupPlacesDispo
+
+### Paramètre
+* `id` = idAtelier
+
 `BEGIN`
 
 `SELECT COUNT(DISTINCT participant_atelier.idparticipant) FROM participant_atelier
@@ -132,7 +164,11 @@ GROUP BY participant_atelier.idAtelier;`
 
 Ici, cette procédure nous permet de compter le nombre de place qu'il reste pour un atelier. Elle est utilisée pour l'affichage des détails d'un atelier.
 
-## recupVotePour 
+## recupVotePour
+
+### Paramètre
+* `idIde` = idIdee
+ 
 `BEGIN`
 
 `SELECT COUNT(DISTINCT vote.idVote) FROM vote
@@ -144,6 +180,10 @@ END`
 Ici on récupère les vote positifs d'une idée donnée. Cette procédure est utilisée pour l'onglet Boite à idée et dans l'onglet de l'administration "Boite à idée".
 
 ## recupVoteContre
+
+### Paramètre
+* `idIde` = idIdee
+
 `BEGIN`
 
 `SELECT COUNT(DISTINCT vote.idVote) FROM vote
@@ -155,6 +195,10 @@ GROUP BY vote.idVote;`
 Ici le fonctionnement est le même que la procédure précédente, mais on récupère les votes négatifs.
 
 ## checkCatégorie
+
+### Paramètre
+* `id` = idAtelier
+
 `BEGIN`
 
 `SELECT sujet FROM atelier 
@@ -167,6 +211,11 @@ Cette procédure permet de récupérer la "catégorie" de sujet d'un atelier (Co
 # 2 paramètres nécessaires
 
 ## checkInscription 
+
+### Paramètres
+* `email` = mail
+* `noma` = matricule
+
 `BEGIN`
 
 `SELECT matricule FROM user 
@@ -177,6 +226,11 @@ WHERE mail = email OR matricule = noma;`
 Procédure qui permet de vérifier si le matricule ou l'adresse mail ne sont pas déjà présent dans la base de données.
 
 ## checkConnexion
+
+### Paramètres
+* `mdp` = password
+* `identifiant` = matricule ou mail
+
 `BEGIN`
 
 `SELECT matricule, mail, nom, prenom,administration FROM user 
@@ -187,6 +241,11 @@ WHERE password = mdp AND (matricule = identifiant OR mail = identifiant);`
 On vérifie ici que les identifiants transmis par l'utilisateur qui se connecte sont bien présents dans la base de données.
 
 ##  inscriptionAtelier 
+
+### Paramètres
+* `noma` = idParticipant
+* `identifiant` = idAtelier
+
 `BEGIN`
 
 `INSERT INTO participant_atelier (idparticipant, idAtelier) VALUES (noma, identifiant);`
@@ -196,6 +255,11 @@ On vérifie ici que les identifiants transmis par l'utilisateur qui se connecte 
 Cette procédure permet l'inscription d'un utilisateur à un atelier. 
 
 ## checkSiDejaDansAtelier 
+
+### Paramètres
+* `noma` = idParticipant
+* `id` = idAtelier
+
 `BEGIN`
 
 `SELECT * FROM participant_atelier
@@ -206,6 +270,11 @@ WHERE idparticipant = noma and idAtelier = id;`
 Cette procédure fait lien avec la précédente. Cette procédure vérifie que l'utilisateur connecté n'est pas déjà inscrit à un atelier.
 
 ## checkSiAnimateur
+
+### Paramètres
+* `noma` = animateur
+* `id` = idAtelier
+
 `BEGIN`
 
 `SELECT * FROM atelier
@@ -216,6 +285,11 @@ WHERE animateur = noma AND idAtelier = id;`
 Cette procédure vérifie que l'utilisateur connecté est ou n'est pas l'animateur d'un atelier. Cette procédure est utilisée pour l'affichage des fonctionnalités correctes dans les détails d'un atelier. (Afficher le bouton d'annulation si on est l'animateur de l'atelier uniquement par exemple).
 
 ## desinscriptionAtelier
+
+### Paramètres
+* `noma` = idParticipant
+* `id` = idAtelier
+
 `BEGIN`
 
 `DELETE FROM participant_atelier
@@ -226,6 +300,11 @@ WHERE noma = idparticipant AND id = idAtelier;`
 Cette procédure va retirer l'inscription d'un utilisateur à un atelier.
 
 ## annulationAtelier
+
+### Paramètres
+* `id` = idAtelier
+* `noma` = animateur
+
 `BEGIN`
 
 `UPDATE atelier
@@ -237,6 +316,11 @@ WHERE idAtelier = id AND annulation = 0 AND animateur = noma;`
 Cette procédure permet le passage à "annulé" d'un atelier par l'animateur.
 
 ## desannulationAtelier
+
+### Paramètres
+* `id` = idAtelier
+* `noma` = animateur
+
 `BEGIN`
 
 `UPDATE atelier
@@ -248,6 +332,11 @@ WHERE idAtelier = id AND annulation = 1 AND animateur = noma;`
 Cette procédure fait l'inverse de la précédente et permet la "reprogrammation" d'un atelier qui avait été annulé.
 
 ## retirerCandidature
+
+### Paramètres
+* `noma` = idCandidat
+* `id` = idAtelier
+
 `BEGIN`
 
 `DELETE FROM candidat_atelier
@@ -258,6 +347,11 @@ WHERE noma = idCandidat AND id = idAtelier;`
 Cette procédure permet à un animateur de retirer sa candidature à un atelier qui n'est pas encore validé par un administrateur.
 
 ## candidatureAtelier
+
+### Paramètres
+* `noma` = idCandidat
+* `id` = idAtelier
+
 `BEGIN`
 
 `INSERT INTO candidat_atelier (idCandidat, idAtelier) VALUES (noma, id);`
@@ -267,6 +361,11 @@ Cette procédure permet à un animateur de retirer sa candidature à un atelier 
 Cette procédure permet à  un animateur de proposer sa candidature à un atelier qui n'est pas encore validé par un administrateur.
 
 ## checkSiDejaCandidat
+
+### Paramètres
+* `noma` = idCandidat
+* `id` = idAtelier
+
 `BEGIN`
 
 `SELECT * FROM candidat_atelier
@@ -277,6 +376,11 @@ WHERE idCandidat = noma and idAtelier = id;`
 C'est la procédure qui qui vérifie qu'un utilisateur n'est pas déjà candidat afin de déterminer si oui ou non il peut déposer sa candidature.
 
 ## modifRole
+
+### Paramètres
+* `admin` = administration
+* `noma` = matricule
+
 `BEGIN`
 
 `UPDATE user SET administration = admin 
@@ -287,16 +391,26 @@ WHERE matricule = noma;`
 C'est la procédure qui permet de modifier le status d'un utilisateur. Elle est utilisée dans la page admin pour mettre un utilisateur en tant qu'administrateur ou juste un simple utilisateur.
 
 ## checkUserIdee
+
+### Paramètres
+* `idIde` = idIdee
+* `idUser` = idUserVote
+
 `BEGIN` 
 
 `SELECT idVote from vote 
-WHERE idIdee = idIde AND idUserVote	= idUser;`
+WHERE idIdee = idIde AND idUserVote = idUser;`
 
 `END`
 
 Cette procédure permet de vérifier qu'un utilisateur n'a pas donné son vote sur une idée.
 
 ## modifEtatVote
+
+### Paramètres
+* `etat` = valeurVote
+* `idV` = idVote
+
 `BEGIN`
 
 `UPDATE vote SET valeurVote = etat
@@ -309,6 +423,12 @@ Procédure qui change le vote de d'un utilisateur sur une idée.
 # 3 paramètres nécessaires
 
 ## voteIdee
+
+### Paramètres
+* `idUser` = idUserVote
+* `etat` = valeurVote
+* `idIdee` = idIdee
+
 `BEGIN` 
 
 `INSERT INTO vote (idUserVote, valeurVote, idIdee) VALUES ( idUser, etat, idIdee);`
@@ -320,6 +440,13 @@ Procédure qui rajoute une entrée dans la table des votes. Elle ajoute le vote 
 # 4 paramètres nécessaires
 
 ## ajoutIdee 
+
+### Paramètres
+* `nom` = nomIdee
+* `sujet` = sujetIdee
+* `id` = userIdee
+* `admin` = adminIdee
+
 `BEGIN`
 
 `INSERT INTO idee (nomIdee, sujetIdee, userIdee, adminIdee) VALUES (nom, sujet, id, admin );`
@@ -331,6 +458,14 @@ Cette procédure permet l'ajout d'une entrée dans la table des idées.
 # 5 paramètres nécessaires
 
 ## creationCompte
+
+### Paramètres
+* `noma` = matricule
+* `Nom` = nom
+* `Prenom` = prenom
+* `email` = mail
+* `mdp` = password
+
 `BEGIN`
 
 `INSERT INTO user(matricule, nom, prenom, mail, password) VALUES(noma, Nom, Prenom, email, mdp);`
@@ -342,6 +477,16 @@ C'est la procédure qui permet l'insertion d'un nouveau compte dans la base de d
 # 7 paramètres nécessaires
 
 ## ajoutAtelier
+
+### Paramètres
+* `Nom` = nom
+* `Description` = description
+* `Date` = date
+* `Places` = nbrPlaces
+* `Animateur` = animateur
+* `Sujet` = sujet
+* `Duree` = duree
+
 `BEGIN`
 
 `INSERT INTO atelier (nom, description, date, nbrPlaces, animateur, sujet,duree) VALUES (Nom, Description, Date, Places, Animateur, Sujet,Duree);`
@@ -351,6 +496,16 @@ C'est la procédure qui permet l'insertion d'un nouveau compte dans la base de d
 Cette procédure va ajouter une nouvelle entrée dans la table des ateliers.
 
 ## modifAtelier
+
+### Paramètres
+* `nom` = nom
+* `descr` = description
+* `datee` = date
+* `nb` = nbrPlaces
+* `sujet` = sujet
+* `duree` = duree
+* `id` = idAtelier
+
 `BEGIN`
 
 `UPDATE atelier 
