@@ -4,11 +4,11 @@ Nous avons décidé d'utilisé cette librairie étant donné que celle-ci se pr�
 Nous avons effectué des tests sur la fonctionnalité d'inscription où l'on test toutes les possibilités d'entrées de l'utilisateur:
 *  le matricule:
 
-Ces tests sont effectué en utilisant la fonction qui contient la REGEX:
+Ces tests sont effectués en utilisant la fonction qui contient la REGEX:
 
 `function validateMatricule(matricule) {
     if (matricule.length === 8) {
-        var re = /HE\d\d\d\d\d\d/;
+        let re = /HE\d\d\d\d\d\d/;
         return re.test(matricule);
     } else {
         return false;
@@ -34,10 +34,10 @@ QUnit.test('Test regex matricule trop court', function (assert) {
 });`
 *  l'email:
 
-Ces tests sont effectué en utilisant la fonction qui contient la REGEX:
+Ces tests sont effectués en utilisant la fonction qui contient la REGEX:
 
 `function validateEmail(email) {
-    var re = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+    let re = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
     return re.test(email);
 }`
 
