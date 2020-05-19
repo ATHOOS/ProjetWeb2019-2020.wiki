@@ -94,7 +94,9 @@ Afin d'exécuter les test il faut avoir PHP 7.3 installer sur sa machine et [php
 Et exécuter les commandes suivante en invite de commande:
 
 ./vendor/bin/phpunit SITE\Test\inscriptionTest.php
+
 ./vendor/bin/phpunit SITE\Test\ConnexionTest.php
+
 ./vendor/bin/phpunit SITE\Test\atelierUserTest.php
 
 
