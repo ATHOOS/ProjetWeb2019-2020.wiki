@@ -4,6 +4,7 @@ Nous avons décidé d'utilisé cette librairie étant donné que celle-ci se pr�
 Nous avons effectué des tests sur la fonctionnalité d'inscription où l'on test toutes les possibilités d'entrées de l'utilisateur:
 *  le matricule:
 Nous vérifions que celui-ci a la bonne longueur, le bon format grâce à la REGEX (c'est à dire qu'il commence bien par HE et suivi de 6 chiffres):
+
 `QUnit.test('Test regex matricule correct et longueur correct', function (assert) {
     assert.equal(validateMatricule('HE201587'), true);
 });
