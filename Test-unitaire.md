@@ -3,6 +3,7 @@ Nous avons décidé d'utilisé cette librairie étant donné que celle-ci se pr�
 
 Nous avons effectué des tests sur la fonctionnalité d'inscription où l'on test toutes les possibilités d'entrées de l'utilisateur:
 *  le matricule:
+
 Ces tests sont effectué en utilisant la fonction qui contient la REGEX:
 
 `function validateMatricule(matricule) {
