@@ -61,17 +61,10 @@ Pour le moment, notre base de données se divise en 3 parties. Le MVP qui a ét�
  
 ![Atelier - MVP](https://github.com/ATHOOS/ProjetWeb2019-2020/blob/master/BDD/Sch%C3%A9ma/Sch%C3%A9ma%20relationnel%20-%20Projet%20Web-Ateliers%20-%20MVP.png)
 
-### Forum 
-
-![Forum](https://github.com/ATHOOS/ProjetWeb2019-2020/blob/master/BDD/Sch%C3%A9ma/Sch%C3%A9ma%20relationnel%20-%20Projet%20Web-Forum.png)
-
-### Sondage
-
-![Sondage](https://github.com/ATHOOS/ProjetWeb2019-2020/blob/master/BDD/Sch%C3%A9ma/Sch%C3%A9ma%20relationnel%20-%20Projet%20Web-Sondage.png)
 
 ### Complet
 
-![Complet](https://github.com/ATHOOS/ProjetWeb2019-2020/blob/master/BDD/Sch%C3%A9ma/Sch%C3%A9ma%20relationnel%20-%20Projet%20Web-Complet.png)
+![Complet](https://github.com/ATHOOS/ProjetWeb2019-2020/blob/ReglageDetails/BDD/Sch%C3%A9ma/schema%20db.png)
 
  Plusieurs procédures ont déjà été créées pour l’inscription, la connexion, le changement de mot de passe, ainsi que la création d’atelier.
 
