@@ -81,5 +81,16 @@ Vous pouvez lancer les tests en lançant le projet en local et en accédant à l
 
 Nous avons décidé d'utilisé cette librairie étant donné que celle-ci se prêtait mieux à notre projet et était plus simple à implémenté.
 
+Ces différentes fonctionnalités sont testés en utilisant les requêtes préparé dans le fichier [dbAccess.php](https://github.com/ATHOOS/ProjetWeb2019-2020/blob/master/SITE/assets/php/dbAccess.php)
+
+Nous avons effectué des tests sur la fonctionnalité d'inscription où l'on test toutes les possibilités d'entrées de l'utilisateur: [inscriptionTest.php](https://github.com/ATHOOS/ProjetWeb2019-2020/blob/master/SITE/Test/inscriptionTest.php)
+
+Nous avons effectué des tests sur la fonctionnalité de connexion où l'on test toutes les possibilités d'entrées de l'utilisateur: [ConnexionTest.php](https://github.com/ATHOOS/ProjetWeb2019-2020/blob/master/SITE/Test/ConnexionTest.php)
+
+Nous avons effectué des tests sur la fonctionnalité de modification d'atelier qui est possible si nous sommes créateur de celui-ci: [atelieUserTest.php](https://github.com/ATHOOS/ProjetWeb2019-2020/blob/master/SITE/Test/atelierUserTest.php)
+
+
+
+
 
 
