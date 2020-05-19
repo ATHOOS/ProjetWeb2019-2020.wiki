@@ -51,9 +51,19 @@ QUnit.test('Test mail correct', function (assert) {
     assert.equal(validateEmail('remy.vase@hotmail.com'), true);
 });`
 
-*  la comparaison de mot de passe
+*  la comparaison de mots de passes
 
-Nous vérifions que les mots de passes entré sont identique:
+Ces tests sont effectués en utilisant la fonction de comparaison de mot de passe:
+
+`function compareMdp(premierMdp, deuxiemeMdp) {
+    if (premierMdp === deuxiemeMdp) {
+        return true;
+    } else {
+        return false;
+    }
+}`
+
+Nous vérifions que les mots de passes entrés sont identiques:
 
 `QUnit.test('Les deux mots de passes sont identiques', function (assert) {
     assert.equal(compareMdp('test1234', 'test1234'), true);
