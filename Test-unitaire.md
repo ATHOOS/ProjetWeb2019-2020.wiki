@@ -73,4 +73,13 @@ QUnit.test('Les deux mots de passes ne sont pas identiques', function (assert) {
     assert.equal(compareMdp('test1234', 'test12345'), false);
 });`
 
+Vous pouvez lancer les tests en lançant le projet en local et en accédant à l'URL suivante: 
+
+"file:///C:/wamp64/www/ProjetWeb2019-2020/SITE/Test/test.html"
+
 # Test coté back end du php en phpUnit
+
+Nous avons décidé d'utilisé cette librairie étant donné que celle-ci se prêtait mieux à notre projet et était plus simple à implémenté.
+
+
+
