@@ -91,7 +91,11 @@ Nous avons effectué des tests sur la fonctionnalité de modification d'atelier 
 
 Afin d'exécuter les test il faut avoir PHP 7.3 installer sur sa machine et [phpUnit](https://phpunit.de/getting-started/phpunit-9.html) 
 
-Et exécuter la commande suivante en invite de commande:
+Et exécuter les commandes suivante en invite de commande:
+
+./vendor/bin/phpunit SITE\Test\inscriptionTest.php
+./vendor/bin/phpunit SITE\Test\ConnexionTest.php
+./vendor/bin/phpunit SITE\Test\atelierUserTest.php
 
 
 
