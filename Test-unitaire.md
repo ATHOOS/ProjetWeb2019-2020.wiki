@@ -73,7 +73,7 @@ QUnit.test('Les deux mots de passes ne sont pas identiques', function (assert) {
     assert.equal(compareMdp('test1234', 'test12345'), false);
 });`
 
-Vous pouvez lancer les tests en lançant le projet en local et en accédant à l'URL suivante: 
+Vous pouvez lancer les tests en lançant le projet en local et en accédant à l'URL suivante sur un navigateur web: 
 
 "C:/wamp64/www/ProjetWeb2019-2020/SITE/Test/test.html"
 
