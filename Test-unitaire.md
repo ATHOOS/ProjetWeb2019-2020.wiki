@@ -1,5 +1,5 @@
 # Test coté front du Javascript en Qunit
-Nous avons décidé d'utilisé cette librairie étant donné que celle-ci se prêtait mieux à notre projet et était plus simple à implémenté.
+Nous avons décidé d'utilisé cette librairie étant donné que celle-ci se prêtait mieux à notre projet et était plus simple à implémenter.
 
 Nous avons effectué des tests sur la fonctionnalité d'inscription où l'on test toutes les possibilités d'entrées de l'utilisateur:
 *  le matricule:
