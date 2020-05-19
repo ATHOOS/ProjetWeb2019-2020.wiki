@@ -18,11 +18,11 @@ Cette procédure nous permet de récupérer la liste des atelier et l'animateur 
 ## recupUsers
 `BEGIN`
 
-`SELECT matricule, prenom, nom, mail, administration FROM user;`
+`SELECT matricule, prenom, nom, mail, administration FROM user WHERE activation = 1;`
 
 `END`
 
-Cette procédure est utilisée dans la page administration et elle permet de récupérer la liste de tous les utilisateurs et de les afficher.
+Cette procédure est utilisée dans la page administration et elle permet de récupérer la liste de tous les utilisateurs activés et de les afficher.
 
 ## recupAllIdee
 `BEGIN`
@@ -32,6 +32,16 @@ Cette procédure est utilisée dans la page administration et elle permet de ré
 `END`
 
 Cette procédure est utilisée dans la page Boite à idée et Administration. Elle permet de récupérer toutes les idées qui sont présentes dans la base de données.
+
+## recupNewUsers
+`BEGIN`
+
+`SELECT matricule, prenom, nom, mail FROM user
+WHERE activation = 0;`
+
+`END`
+
+Cette procédure est utilisée dans la page administration et elle permet de récupérer la liste de tous les utilisateurs pas activé et de les afficher.
 
 # 1 paramètre nécessaire
 
@@ -142,7 +152,10 @@ Cette procédure renvoie la liste des ateliers dans lequel l'utilisateur connect
 
 `BEGIN`
 
-`SELECT * FROM atelier
+`SELECT a.animateur, a.nom, a.description, a.sujet, a.date, a.nbrPlaces, a.idAtelier, u.prenom, u.mail, a.validation, a.annulation, a.duree, u.nom nomAnimateur
+FROM atelier a
+INNER JOIN user u
+ON a.animateur = u.matricule
 WHERE idAtelier = id;`
 
 `END`
@@ -175,7 +188,7 @@ Ici, cette procédure nous permet de compter le nombre de place qu'il reste pour
 WHERE vote.idIdee = idIde AND valeurVote = 0
 GROUP BY vote.idVote;`
 
-END`
+`END`
 
 Ici on récupère les vote positifs d'une idée donnée. Cette procédure est utilisée pour l'onglet Boite à idée et dans l'onglet de l'administration "Boite à idée".
 
@@ -208,6 +221,49 @@ WHERE id = idAtelier;`
 
 Cette procédure permet de récupérer la "catégorie" de sujet d'un atelier (Comptabilité, Marketing, IT, etc). Elle est utilisée dans l'affichage des détails d'un atelier.
 
+## supprimerIdee
+
+### Paramètre
+*  `id` = idIdee
+
+`BEGIN`
+
+`DELETE FROM idee 
+WHERE idIdee = id;`
+
+`END`
+
+Cette procédure permet de supprimer une idée de workshop. Cela permet d'éviter d'afficher des idées non respectables
+
+## validerInscription
+
+### Paramètre
+*  `id` = matricule
+
+`BEGIN`
+
+`UPDATE user
+SET activation = 1
+WHERE matricule = noma AND activation = 0;`
+
+`END`
+
+Cette procédure permet de valider l'inscription d'une personne afin de pouvoir vérifier l'identité de la personne inscrite avant qu'elle ne puisse accéder au site et pouvoir proposé des idées ou s'inscrire à des ateliers
+
+## supprimerInscription
+
+### Paramètre
+*  `noma` = matricule
+
+`BEGIN`
+
+`DELETE FROM user 
+WHERE matricule = noma AND activation = 0;`
+
+`END`
+
+Cette procédure permet de ne pas valider l'inscription d'une personne. Cela empêche des personnes non respectueuses des règles d'accéder au site.
+
 # 2 paramètres nécessaires
 
 ## checkInscription 
@@ -234,7 +290,7 @@ Procédure qui permet de vérifier si le matricule ou l'adresse mail ne sont pas
 `BEGIN`
 
 `SELECT matricule, mail, nom, prenom,administration FROM user 
-WHERE password = mdp AND (matricule = identifiant OR mail = identifiant);`
+WHERE password = mdp AND (matricule = identifiant OR mail = identifiant) AND activation = 1;`
 
 `END`
 
@@ -419,6 +475,21 @@ WHERE idVote = idV;`
 `END`
 
 Procédure qui change le vote de d'un utilisateur sur une idée.
+
+## checkAtelierUser
+
+### Paramètres
+*  `id` = idAtelier
+*  `noma` = matricule
+
+`BEGIN`
+
+`SELECT * FROM atelier
+WHERE atelier.idAtelier = id and atelier.animateur = noma;`
+
+`END`
+
+Cette procédure permet de récupérer tous les ateliers dont l'utilisateur connecté est l'animateur.
 
 # 3 paramètres nécessaires
 
