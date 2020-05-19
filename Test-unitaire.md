@@ -3,6 +3,7 @@ Nous avons décidé d'utilisé cette librairie étant donné que celle-ci se pr�
 
 Nous avons effectué des tests sur la fonctionnalité d'inscription où l'on test toutes les possibilités d'entrées de l'utilisateur:
 *  le matricule:
+
 Nous vérifions que celui-ci a la bonne longueur, le bon format grâce à la REGEX (c'est à dire qu'il commence bien par HE et suivi de 6 chiffres):
 
 `QUnit.test('Test regex matricule correct et longueur correct', function (assert) {
@@ -20,7 +21,28 @@ QUnit.test('Test regex matricule trop long', function (assert) {
 QUnit.test('Test regex matricule trop court', function (assert) {
     assert.equal(validateMatricule('HE2940'), false);
 });`
-*  l'email
+*  l'email:
+
+Nous vérifions que celui-ci possède un format correspondant à un email grâce à la REGEX (c'est à dire qu'il commence par des lettre ou chiffres suivis d'un @ et qui finis par un .be ou .fr ou .com ,...):
+
+`QUnit.test('Test mail incorrect', function (assert) {
+    assert.equal(validateEmail('remy.vase@hotmail.'), false);
+});
+
+QUnit.test('Test mail correct', function (assert) {
+    assert.equal(validateEmail('remy.vase@hotmail.com'), true);
+});`
+
 *  la comparaison de mot de passe
+
+Nous vérifions que les mots de passes entré sont identique:
+
+`QUnit.test('Les deux mots de passes sont identiques', function (assert) {
+    assert.equal(compareMdp('test1234', 'test1234'), true);
+});
+
+QUnit.test('Les deux mots de passes ne sont pas identiques', function (assert) {
+    assert.equal(compareMdp('test1234', 'test12345'), false);
+});`
 
 # Test coté back end du php en phpUnit
