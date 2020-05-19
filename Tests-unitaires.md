@@ -89,6 +89,10 @@ Nous avons effectué des tests sur la fonctionnalité de connexion où l'on test
 
 Nous avons effectué des tests sur la fonctionnalité de modification d'atelier qui est possible si nous sommes créateur de celui-ci: [atelieUserTest.php](https://github.com/ATHOOS/ProjetWeb2019-2020/blob/master/SITE/Test/atelierUserTest.php)
 
+Afin d'exécuter les test il faut avoir PHP 7.3 installer sur sa machine et [phpUnit](https://phpunit.de/getting-started/phpunit-9.html) 
+
+Et exécuter la commande suivante en invite de commande:
+
 
 
 
