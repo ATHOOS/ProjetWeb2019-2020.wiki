@@ -3,6 +3,16 @@ Nous avons décidé d'utilisé cette librairie étant donné que celle-ci se pr�
 
 Nous avons effectué des tests sur la fonctionnalité d'inscription où l'on test toutes les possibilités d'entrées de l'utilisateur:
 *  le matricule:
+Ces tests sont effectué en utilisant la fonction qui contient la REGEX:
+
+`function validateMatricule(matricule) {
+    if (matricule.length === 8) {
+        var re = /HE\d\d\d\d\d\d/;
+        return re.test(matricule);
+    } else {
+        return false;
+    }
+}`
 
 Nous vérifions que celui-ci a la bonne longueur, le bon format grâce à la REGEX (c'est à dire qu'il commence bien par HE et suivi de 6 chiffres):
 
@@ -22,6 +32,13 @@ QUnit.test('Test regex matricule trop court', function (assert) {
     assert.equal(validateMatricule('HE2940'), false);
 });`
 *  l'email:
+
+Ces tests sont effectué en utilisant la fonction qui contient la REGEX:
+
+`function validateEmail(email) {
+    var re = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+    return re.test(email);
+}`
 
 Nous vérifions que celui-ci possède un format correspondant à un email grâce à la REGEX (c'est à dire qu'il commence par des lettre ou chiffres suivis d'un @ et qui finis par un .be ou .fr ou .com ,...):
 
