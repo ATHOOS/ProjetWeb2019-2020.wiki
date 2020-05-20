@@ -1,6 +1,6 @@
 # Pourquoi utiliser Apache ?
 
-Apache est le serveur Web le plus utilisé à travers le monde. Des études montrent que près de 67% des serveurs Web utilisent Apache. Cependant il a ses avantages et inconvénients. 
+Apache est le serveur Web le plus utilisé à travers le monde. Des études montrent que près de 67% des serveurs Web utilisent Apache. Cependant il a ses avantages et inconvénients. De plus, notre d'hébergement OVH ne nous permet pas de choisir d'autre serveur web.
 
 ## Avantages :
 * Le code source de Apache est disponible et libre de droit
