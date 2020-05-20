@@ -9,3 +9,9 @@ Ensuite pour me familiariser un peu plus avec PHP, j'ai pu travailler avec ce qu
 
 Dans l'ensemble ce projet a été une bonne expérience, j'ai pu redécouvrir PHP et travailler avec des personnes compétentes avec qui je m'entendais bien. Malgré quelques difficultés à certains moments, tout s'est déroulé au mieux.
 # Rémy Vase
+
+Ayant comme projet de me lancer dans le développement web plus tard, j'ai particulièrement apprécié ce projet. J'ai pu mettre en pratique ce que j'avais appris lors du dernier quadrimestre grâce à des formations OpenClassroom, le fait d'avoir effectué ces formations avant mes camarades m'a permis de pouvoir les aider à mieux comprendre le PHP. 
+
+J'ai particulièrement bien aimé notre travail d'équipe, nous avons essayé de travailler le moins possible seul afin que personne ne soit perdu dans le code. Chaque décision était votée en groupe, nous pesions le pour et le contre de chaque proposition. La bonne humeur fût toujours au rendez-vous ! 
+
+J'ai été présent durant l'ensemble du projet, que ca soit pour coder, discuter de fonctionnalités ou même debug mes camarades. Je me suis surtout attelé à toute la partie PHP/Javascript/SQL. J'ai coder presque toute la partie "administration", mise à part la validation des nouveaux utilisateurs.  
