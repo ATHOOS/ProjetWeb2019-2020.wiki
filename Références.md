@@ -31,7 +31,7 @@
 ## Green IT
 * http://www.ecoindex.fr/
 
-`Pour tout type de bug``
+`Pour tout type de bug`
 
 ## Dieu
 * https://stackoverflow.com/
