@@ -1,4 +1,4 @@
-`Langages/FrameWorks/Librairies utilisés`
+# Langages/FrameWorks/Librairies utilisés
 
 ## PHP
 * https://www.php.net/
@@ -9,29 +9,29 @@
 ## Bootstrap
 * https://getbootstrap.com/
 
-`PDF`
+# PDF
 
 ## FPDF
 * http://www.fpdf.org/
 
-`Testing`
+# Testing
 
 ## PHPUnit
 * https://phpunit.readthedocs.io/fr/latest/
 ## QUnit
 * https://qunitjs.com/
 
-`Tutoriels utilisés`
+# Tutoriels utilisés
 
 ## Pagination
 * https://www.youtube.com/watch?v=Xznn-ggD0GU
 
-`Aspects RSE`
+# Aspects RSE
 
 ## Green IT
 * http://www.ecoindex.fr/
 
-`Pour tout type de bug`
+# Pour tout type de bug
 
 ## Dieu
 * https://stackoverflow.com/
