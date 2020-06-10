@@ -1,23 +1,3 @@
-# Pourquoi utiliser Apache ?
-
-Apache est le serveur Web le plus utilisé à travers le monde. Des études montrent que près de 67% des serveurs Web utilisent Apache. Cependant il a ses avantages et inconvénients. De plus, notre d'hébergement OVH ne nous permet pas de choisir d'autre serveur web.
-
-## Avantages :
-* Le code source de Apache est disponible et libre de droit
-* Le code peut être modifié afin de corriger des erreurs
-* Apache a la particularité de permettre l’ajout de fonctionnalités et de modules facilement
-* Apache est fiable et a de meilleures performances que certains de ses concurrents
-* Il s’installe très facilement
-* Les changements dans la configuration du serveur se mettent directement en place, pas besoin de redémarrer le serveur.
-* Apache s’exécute sur tout type de système d’exploitation (Windows, Linux, MacOs)
-* Apache est régulièrement mis à jour
-* La documentation est très complète, et un support technique est disponible (que ce soit à travers Apache même ou d’autres site Internet, forums).
-* Apache permet également l’hébergement de plusieurs site Internet sur le même serveur
-
-## Inconvénients :
-La facilité avec laquelle on peut modifier une configuration en devient une faille de sécurité.
-Il faut faire attention aux fonctionnalités et aux modules inutilisés afin de limiter la surface d’attaque.
-
 # Pourquoi utiliser PHP ?
 
 * PHP est Open Source.
